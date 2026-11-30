@@ -1,121 +1,104 @@
-# **tidypollute** <img src="man/figures/logo.png" align="right" width="120"/>
+# tidypollute <img src="man/figures/logo.png" align="right" width="120" alt="" />
 
-🚀 **An R package for working with EPA AirData flat files and AQS API!** 🚀
+<p class="lead">Air quality data in R.</p>
 
-Developer: [Dr. Nelson Roque](https://www.linkedin.com/in/nelsonroque/) | ORCID: https://orcid.org/0000-0003-1184-202X
+Download and combine EPA AirData files, look up monitoring sites, and summarize
+pollution exposure by location and date. For personal monitors, the package
+retrieves readings from the Atmotube Cloud API.
 
-[Source: https://github.com/nelsonroque/tidypollute](https://github.com/nelsonroque/tidypollute)
+[Tutorials][articles] · [Function reference][reference] · [GitHub releases][releases]
 
----
+## Install
 
-## **Overview**
-
-**tidypollute** is a lightweight R package designed to make working with environmental data **easy, tidy, and efficient**. Whether you're a researcher, policymaker, or just an environmental data enthusiast, this package helps you import, clean, and analyze large-scale air pollution datasets with minimal hassle.
-
-Learn more, by reading this package's [Documentation](https://nelsonroque.github.io/tidypollute/index.html).
-
----
-
-🔥 **Why use tidypollute?**  
-✔️ **Tidy**: Designed with the `tidyverse` in mind for seamless integration. 
-
-![tidypollute_code](./man/figures/code-screenshot.png)
-
-✔️ **Fast**: Optimized dplyr functions for handling big air quality datasets.  
-✔️ **Flexible**: Supports both flat files and (soon!) real-time API queries.
-
----
-
-### **📌 Current Features**
-  ✅ **Read and process EPA AirData flat files**  
-  ✅ **Read EPA AirData metadata**  
-  ✅ **Extract data from the [Atmotube Cloud API](https://app.swaggerhub.com/apis-docs/Atmotube/cloud_api)**  
-  ✅ **Tidy up and filter air pollution data**  
-  
-  
-
----
-
-### **🛣️🛠 Roadmap: What's Next?**
-  - **Quick, and simple visualizations from tidy data**  
-  
-  - **Integration with real-time API endpoinst (EPA AirData, Atmocube, Purple Air, Plume Flow)**
-  
-  - Add **codebooks** for various datasets
-  
-  - Generate **DOCX/PDF reports** from air quality data  
-  
-  - Merge air quality data with **Census demographics**
-  
-  - Interactive mapping integration with **mapview**
-
----
-
-## **🚀 Getting Started**
-
-### **Installation**
-
-If hosted on GitHub, install with:
+Install the package from GitHub with `remotes`. Run the first line once if
+you need to install `remotes`.
 
 ```r
-devtools::install_github("nelsonroque/tidypollute")
+install.packages("remotes")
+remotes::install_github(
+  "nelsonroque/tidypollute"
+)
 ```
 
-Once on CRAN (coming soon!), install with:
+## Download daily ozone data
 
-```r
-install.packages("tidypollute")
-```
-#### **Load the package**
+The EPA analyte code for ozone is `44201`. This example downloads the 2023
+daily file and shows the date, state, and average concentration.
 
 ```r
 library(tidypollute)
+
+ozone <- get_epa_airdata(
+  analyte = "44201",
+  start_year = 2023,
+  end_year = 2023,
+  freq = "daily",
+  output_dir = tempdir()
+)
+
+columns <- c(
+  "date_local",
+  "state_name",
+  "arithmetic_mean"
+)
+head(ozone[columns])
 ```
 
-### GitHub releases
+Set `output_dir` to a project folder to keep the downloaded and extracted
+files after the R session ends.
 
-Pushing a tag such as `v0.1.9` runs the release workflow. The tag must match the
-version in `DESCRIPTION`. The workflow builds the R source package with all six
-vignettes, checks it, and publishes the `tidypollute_*.tar.gz` file as a GitHub
-Release asset. The vignette builds use bundled samples.
+## Explore the tutorials
 
----
+- [Download and visualize EPA AirData][epa-tutorial].
+- [Link pollution measurements to participant exposure windows][exposure-tutorial].
+- [Join air quality readings to Census tract data][census-tutorial].
+- [Retrieve Atmotube Cloud readings with your API key][atmotube-tutorial].
 
-## **💡 Contributions Welcome!**
+## Contributing
 
-📌 Have ideas? Found a bug? Want to improve the package?  [Open an issue!](https://github.com/nelsonroque/tidypollute/issues).
+[Open an issue][issues] to report a bug or suggest an improvement. Please
+follow the [GitHub Community Code of Conduct][code-of-conduct].
 
-📜 **[Code of Conduct](https://docs.github.com/en/site-policy/github-terms/github-community-code-of-conduct) - Please be respectful and follow community guidelines.**
+Maintainers publish a release by pushing a tag that matches the version in
+`DESCRIPTION`. The [release workflow][release-workflow] builds and checks the
+source package with its vignettes.
 
----
+## Acknowledgements
 
-# Acknowledgements
-The development of `tidypollute` was made possible with support from NIA (`P01-AG003949`) and Dr. Roque's PSU Start-up funds. 
-Thank you [Dr. Charles B Hall](https://einsteinmed.edu/faculty/6913/charles-hall), [Dr. Dean Hosgood](https://einsteinmed.edu/faculty/13282/h-hosgood), and Hailey Andrews, for your support and manuscript reads.
-Thank you [Dr. Alexis Santos-Lozada](https://hhd.psu.edu/contact/alexis-santos-santos-lozada) and [Dr. Johnny Felt](https://healthyaging.psu.edu/people/jzf434) for function name brainstorming.
-Thank you, Hailey Andrews, for helping brainstorm the name of this package.
-Thank you, Karishma Christmas, for your documentation support.
+Development of `tidypollute` was supported by NIA grant P01-AG003949 and
+[Dr. Nelson Roque][maintainer]’s Penn State start-up funds. Thank you to
+[Dr. Charles B Hall][hall], [Dr. Dean Hosgood][hosgood], and Hailey Andrews
+for reviewing the manuscript, to [Dr. Alexis Santos-Lozada][santos-lozada],
+[Dr. Johnny Felt][felt], and Hailey Andrews for brainstorming function names,
+and to Karishma Christmas for documentation support.
 
----
+## Data resources
 
-🌎 **More Resources:**  
-📌 [EPA AQS API Docs](https://aqs.epa.gov/aqsweb/documents/data_api.html) 
+- [EPA AirData download catalog][airdata]
+- [EPA AQS API documentation][aqs]
+- [EPA daily air quality reports][daily]
+- [AirNow AQI colors][aqi] and [air quality webcams][webcams]
+- [Census reference files][census] and [Census geographic identifiers][geoids]
 
-📌 [EPA Daily Air Quality Reports](https://www.epa.gov/outdoor-air-quality-data/air-data-daily-air-quality-tracker-pdf-report) 
-
-📌 [EPA AQI Colors](https://www.airnow.gov/aqi/aqi-basics/)
-
-📌 [EPA Air Quality Webcams](https://www.airnow.gov/resources/web-cams/)
-
-📌 [Census Reference Files](https://www.census.gov/geographies/reference-files.html)
-
-📌 [Census GEOIDs](https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html)
-
----
-
-Ready to make sense of air quality data the **tidy way**? 🌱 Let's go! 🚀
-
----
-
-Anyone want to help with the logo? :)
-https://www.canva.com/design/DAGfIpmrLEA/Z0-kZNH66JDBZgp0PIlfMw/edit
+[articles]: https://nelsonroque.github.io/tidypollute/articles/
+[reference]: https://nelsonroque.github.io/tidypollute/reference/
+[releases]: https://github.com/nelsonroque/tidypollute/releases
+[epa-tutorial]: https://nelsonroque.github.io/tidypollute/articles/v02-easy-request.html
+[exposure-tutorial]: https://nelsonroque.github.io/tidypollute/articles/v03-link-health-outcomes.html
+[census-tutorial]: https://nelsonroque.github.io/tidypollute/articles/v04-tidycensus.html
+[atmotube-tutorial]: https://nelsonroque.github.io/tidypollute/articles/v05-atmotube.html
+[issues]: https://github.com/nelsonroque/tidypollute/issues
+[code-of-conduct]: https://docs.github.com/en/site-policy/github-terms/github-community-code-of-conduct
+[release-workflow]: https://github.com/nelsonroque/tidypollute/blob/main/.github/workflows/release.yml
+[maintainer]: https://www.linkedin.com/in/nelsonroque/
+[hall]: https://einsteinmed.edu/faculty/6913/charles-hall
+[hosgood]: https://einsteinmed.edu/faculty/13282/dean-hosgood
+[santos-lozada]: https://hhd.psu.edu/contact/alexis-santos-santos-lozada
+[felt]: https://healthyaging.psu.edu/people/jzf434
+[airdata]: https://aqs.epa.gov/aqsweb/airdata/download_files.html
+[aqs]: https://aqs.epa.gov/aqsweb/documents/data_api.html
+[daily]: https://www.epa.gov/outdoor-air-quality-data/air-data-daily-air-quality-tracker-pdf-report
+[aqi]: https://www.airnow.gov/aqi/aqi-basics/
+[webcams]: https://www.airnow.gov/resources/web-cams/
+[census]: https://www.census.gov/geographies/reference-files.html
+[geoids]: https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html

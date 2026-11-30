@@ -65,110 +65,88 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="tidypollute-">
-<strong>tidypollute</strong> <a class="anchor" aria-label="anchor" href="#tidypollute-"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="tidypollute-">tidypollute <a class="anchor" aria-label="anchor" href="#tidypollute-"></a>
 </h1>
 </div>
-<p>🚀 <strong>An R package for working with EPA AirData flat files and AQS API!</strong> 🚀</p>
-<p>Developer: <a href="https://www.linkedin.com/in/nelsonroque/" class="external-link">Dr. Nelson Roque</a> | ORCID: <a href="https://orcid.org/0000-0003-1184-202X" class="external-link uri">https://orcid.org/0000-0003-1184-202X</a></p>
-<p><a href="https://github.com/nelsonroque/tidypollute" class="external-link">Source: https://github.com/nelsonroque/tidypollute</a></p>
-<hr>
+<p class="lead">
+Air quality data in R.
+</p>
+<p>Download and combine EPA AirData files, look up monitoring sites, and summarize pollution exposure by location and date. For personal monitors, the package retrieves readings from the Atmotube Cloud API.</p>
+<p><a href="https://nelsonroque.github.io/tidypollute/articles/">Tutorials</a> · <a href="https://nelsonroque.github.io/tidypollute/reference/">Function reference</a> · <a href="https://github.com/nelsonroque/tidypollute/releases" class="external-link">GitHub releases</a></p>
 <div class="section level2">
-<h2 id="overview">
-<strong>Overview</strong><a class="anchor" aria-label="anchor" href="#overview"></a>
+<h2 id="install">Install<a class="anchor" aria-label="anchor" href="#install"></a>
 </h2>
-<p><strong>tidypollute</strong> is a lightweight R package designed to make working with environmental data <strong>easy, tidy, and efficient</strong>. Whether you’re a researcher, policymaker, or just an environmental data enthusiast, this package helps you import, clean, and analyze large-scale air pollution datasets with minimal hassle.</p>
-<p>Learn more, by reading this package’s <a href="https://nelsonroque.github.io/tidypollute/index.html">Documentation</a>.</p>
-<hr>
-<p>🔥 <strong>Why use tidypollute?</strong><br>
-✔️ <strong>Tidy</strong>: Designed with the <code>tidyverse</code> in mind for seamless integration.</p>
-<div class="float">
-<img src="./reference/figures/code-screenshot.png" alt="tidypollute_code"><div class="figcaption">tidypollute_code</div>
-</div>
-<p>✔️ <strong>Fast</strong>: Optimized dplyr functions for handling big air quality datasets.<br>
-✔️ <strong>Flexible</strong>: Supports both flat files and (soon!) real-time API queries.</p>
-<hr>
-<div class="section level3">
-<h3 id="pushpin-current-features">
-<strong>📌 Current Features</strong><a class="anchor" aria-label="anchor" href="#pushpin-current-features"></a>
-</h3>
-<p>✅ <strong>Read and process EPA AirData flat files</strong><br>
-✅ <strong>Read EPA AirData metadata</strong><br>
-✅ <strong>Extract data from the <a href="https://app.swaggerhub.com/apis-docs/Atmotube/cloud_api" class="external-link">Atmotube Cloud API</a></strong><br>
-✅ <strong>Tidy up and filter air pollution data</strong></p>
-<hr>
-</div>
-<div class="section level3">
-<h3 id="motorway-roadmap-whats-next">
-<strong>🛣️🛠 Roadmap: What’s Next?</strong><a class="anchor" aria-label="anchor" href="#motorway-roadmap-whats-next"></a>
-</h3>
-<ul>
-<li><p><strong>Quick, and simple visualizations from tidy data</strong></p></li>
-<li><p><strong>Integration with real-time API endpoinst (EPA AirData, Atmocube, Purple Air, Plume Flow)</strong></p></li>
-<li><p>Add <strong>codebooks</strong> for various datasets</p></li>
-<li><p>Generate <strong>DOCX/PDF reports</strong> from air quality data</p></li>
-<li><p>Merge air quality data with <strong>Census demographics</strong></p></li>
-<li><p>Interactive mapping integration with <strong>mapview</strong></p></li>
-</ul>
-<hr>
-</div>
-</div>
-<div class="section level2">
-<h2 id="rocket-getting-started">
-<strong>🚀 Getting Started</strong><a class="anchor" aria-label="anchor" href="#rocket-getting-started"></a>
-</h2>
-<div class="section level3">
-<h3 id="installation">
-<strong>Installation</strong><a class="anchor" aria-label="anchor" href="#installation"></a>
-</h3>
-<p>If hosted on GitHub, install with:</p>
+<p>Install the package from GitHub with <code>remotes</code>. Run the first line once if you need to install <code>remotes</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"nelsonroque/tidypollute"</span><span class="op">)</span></span></code></pre></div>
-<p>Once on CRAN (coming soon!), install with:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"tidypollute"</span><span class="op">)</span></span></code></pre></div>
-<div class="section level4">
-<h4 id="load-the-package">
-<strong>Load the package</strong><a class="anchor" aria-label="anchor" href="#load-the-package"></a>
-</h4>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">tidypollute</span><span class="op">)</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="github-releases">GitHub releases<a class="anchor" aria-label="anchor" href="#github-releases"></a>
-</h3>
-<p>Pushing a tag such as <code>v0.1.9</code> runs the release workflow. The tag must match the version in <code>DESCRIPTION</code>. The workflow builds the R source package with all six vignettes, checks it, and publishes the <code>tidypollute_*.tar.gz</code> file as a GitHub Release asset. The vignette builds use bundled samples.</p>
-<hr>
-</div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span></span>
+<span>  <span class="st">"nelsonroque/tidypollute"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="bulb-contributions-welcome">
-<strong>💡 Contributions Welcome!</strong><a class="anchor" aria-label="anchor" href="#bulb-contributions-welcome"></a>
+<h2 id="download-daily-ozone-data">Download daily ozone data<a class="anchor" aria-label="anchor" href="#download-daily-ozone-data"></a>
 </h2>
-<p>📌 Have ideas? Found a bug? Want to improve the package? <a href="https://github.com/nelsonroque/tidypollute/issues" class="external-link">Open an issue!</a>.</p>
-<p>📜 <strong><a href="https://docs.github.com/en/site-policy/github-terms/github-community-code-of-conduct" class="external-link">Code of Conduct</a> - Please be respectful and follow community guidelines.</strong></p>
-<hr>
+<p>The EPA analyte code for ozone is <code>44201</code>. This example downloads the 2023 daily file and shows the date, state, and average concentration.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">tidypollute</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ozone</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_epa_airdata.html">get_epa_airdata</a></span><span class="op">(</span></span>
+<span>  analyte <span class="op">=</span> <span class="st">"44201"</span>,</span>
+<span>  start_year <span class="op">=</span> <span class="fl">2023</span>,</span>
+<span>  end_year <span class="op">=</span> <span class="fl">2023</span>,</span>
+<span>  freq <span class="op">=</span> <span class="st">"daily"</span>,</span>
+<span>  output_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"date_local"</span>,</span>
+<span>  <span class="st">"state_name"</span>,</span>
+<span>  <span class="st">"arithmetic_mean"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ozone</span><span class="op">[</span><span class="va">columns</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<p>Set <code>output_dir</code> to a project folder to keep the downloaded and extracted files after the R session ends.</p>
+</div>
+<div class="section level2">
+<h2 id="explore-the-tutorials">Explore the tutorials<a class="anchor" aria-label="anchor" href="#explore-the-tutorials"></a>
+</h2>
+<ul>
+<li>
+<a href="https://nelsonroque.github.io/tidypollute/articles/v02-easy-request.html">Download and visualize EPA AirData</a>.</li>
+<li>
+<a href="https://nelsonroque.github.io/tidypollute/articles/v03-link-health-outcomes.html">Link pollution measurements to participant exposure windows</a>.</li>
+<li>
+<a href="https://nelsonroque.github.io/tidypollute/articles/v04-tidycensus.html">Join air quality readings to Census tract data</a>.</li>
+<li>
+<a href="https://nelsonroque.github.io/tidypollute/articles/v05-atmotube.html">Retrieve Atmotube Cloud readings with your API key</a>.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
+</h2>
+<p><a href="https://github.com/nelsonroque/tidypollute/issues" class="external-link">Open an issue</a> to report a bug or suggest an improvement. Please follow the <a href="https://docs.github.com/en/site-policy/github-terms/github-community-code-of-conduct" class="external-link">GitHub Community Code of Conduct</a>.</p>
+<p>Maintainers publish a release by pushing a tag that matches the version in <code>DESCRIPTION</code>. The <a href="https://github.com/nelsonroque/tidypollute/blob/main/.github/workflows/release.yml" class="external-link">release workflow</a> builds and checks the source package with its vignettes.</p>
+</div>
+<div class="section level2">
+<h2 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>
+</h2>
+<p>Development of <code>tidypollute</code> was supported by NIA grant P01-AG003949 and <a href="https://www.linkedin.com/in/nelsonroque/" class="external-link">Dr. Nelson Roque</a>’s Penn State start-up funds. Thank you to <a href="https://einsteinmed.edu/faculty/6913/charles-hall" class="external-link">Dr. Charles B Hall</a>, <a href="https://einsteinmed.edu/faculty/13282/dean-hosgood" class="external-link">Dr. Dean Hosgood</a>, and Hailey Andrews for reviewing the manuscript, to <a href="https://hhd.psu.edu/contact/alexis-santos-santos-lozada" class="external-link">Dr. Alexis Santos-Lozada</a>, <a href="https://healthyaging.psu.edu/people/jzf434" class="external-link">Dr. Johnny Felt</a>, and Hailey Andrews for brainstorming function names, and to Karishma Christmas for documentation support.</p>
+</div>
+<div class="section level2">
+<h2 id="data-resources">Data resources<a class="anchor" aria-label="anchor" href="#data-resources"></a>
+</h2>
+<ul>
+<li><a href="https://aqs.epa.gov/aqsweb/airdata/download_files.html" class="external-link">EPA AirData download catalog</a></li>
+<li><a href="https://aqs.epa.gov/aqsweb/documents/data_api.html" class="external-link">EPA AQS API documentation</a></li>
+<li><a href="https://www.epa.gov/outdoor-air-quality-data/air-data-daily-air-quality-tracker-pdf-report" class="external-link">EPA daily air quality reports</a></li>
+<li>
+<a href="https://www.airnow.gov/aqi/aqi-basics/" class="external-link">AirNow AQI colors</a> and <a href="https://www.airnow.gov/resources/web-cams/" class="external-link">air quality webcams</a>
+</li>
+<li>
+<a href="https://www.census.gov/geographies/reference-files.html" class="external-link">Census reference files</a> and <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html" class="external-link">Census geographic identifiers</a>
+</li>
+</ul>
 </div>
 </div>
-<div class="section level1">
-<h1 id="acknowledgements">Acknowledgements<a class="anchor" aria-label="anchor" href="#acknowledgements"></a>
-</h1>
-<p>The development of <code>tidypollute</code> was made possible with support from NIA (<code>P01-AG003949</code>) and Dr. Roque’s PSU Start-up funds. Thank you <a href="https://einsteinmed.edu/faculty/6913/charles-hall" class="external-link">Dr. Charles B Hall</a>, <a href="https://einsteinmed.edu/faculty/13282/h-hosgood" class="external-link">Dr. Dean Hosgood</a>, and Hailey Andrews, for your support and manuscript reads. Thank you <a href="https://hhd.psu.edu/contact/alexis-santos-santos-lozada" class="external-link">Dr. Alexis Santos-Lozada</a> and <a href="https://healthyaging.psu.edu/people/jzf434" class="external-link">Dr. Johnny Felt</a> for function name brainstorming. Thank you, Hailey Andrews, for helping brainstorm the name of this package. Thank you, Karishma Christmas, for your documentation support.</p>
-<hr>
-<p>🌎 <strong>More Resources:</strong><br>
-📌 <a href="https://aqs.epa.gov/aqsweb/documents/data_api.html" class="external-link">EPA AQS API Docs</a></p>
-<p>📌 <a href="https://www.epa.gov/outdoor-air-quality-data/air-data-daily-air-quality-tracker-pdf-report" class="external-link">EPA Daily Air Quality Reports</a></p>
-<p>📌 <a href="https://www.airnow.gov/aqi/aqi-basics/" class="external-link">EPA AQI Colors</a></p>
-<p>📌 <a href="https://www.airnow.gov/resources/web-cams/" class="external-link">EPA Air Quality Webcams</a></p>
-<p>📌 <a href="https://www.census.gov/geographies/reference-files.html" class="external-link">Census Reference Files</a></p>
-<p>📌 <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html" class="external-link">Census GEOIDs</a></p>
-<hr>
-<p>Ready to make sense of air quality data the <strong>tidy way</strong>? 🌱 Let’s go! 🚀</p>
-<hr>
-<p>Anyone want to help with the logo? :) <a href="https://www.canva.com/design/DAGfIpmrLEA/Z0-kZNH66JDBZgp0PIlfMw/edit" class="external-link uri">https://www.canva.com/design/DAGfIpmrLEA/Z0-kZNH66JDBZgp0PIlfMw/edit</a></p>
-</div>
-
   </main><aside class="col-md-3"><div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
