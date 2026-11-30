@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="600" viewBox="0 0 520 600" role="img" aria-labelledby="title">
+  <title id="title">tidypollute</title>
+  <path d="M260 9 511 154v292L260 591 9 446V154Z"
+        fill="#102A3A" stroke="#102A3A" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M260 33 489 165v270L260 567 31 435V165Z"
+        fill="none" stroke="#73E6CD" stroke-width="9" stroke-linejoin="round"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M111 328h298M111 264h298M111 200h298"
+          stroke="#39596A" stroke-width="4"/>
+    <path d="m117 294 61-57 56 27 67-84 49 37 53-26"
+          stroke="#73E6CD" stroke-width="15"/>
+  </g>
+  <circle cx="301" cy="180" r="13" fill="#FFCA77"/>
+
+  <text x="260" y="433" text-anchor="middle" fill="#FFF7E8"
+        font-family="Helvetica Neue, Arial, sans-serif" font-size="74"
+        font-weight="750" letter-spacing="-2.5">tidypollute</text>
+</svg>
