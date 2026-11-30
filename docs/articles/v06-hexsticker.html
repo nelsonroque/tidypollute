@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>06: tidypollute: Making of the Original Hex Logo! • tidypollute</title>
+<title>06: The tidypollute Hex Sticker • tidypollute</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<meta property="og:title" content="06: tidypollute: Making of the Original Hex Logo!">
+<meta property="og:title" content="06: The tidypollute Hex Sticker">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -44,7 +44,7 @@
     <li><a class="dropdown-item" href="../articles/v03-link-health-outcomes.html">03: Linking to Health Outcomes/Patient Data</a></li>
     <li><a class="dropdown-item" href="../articles/v04-tidycensus.html">04: tidypollute, Meet, `tidycensus`</a></li>
     <li><a class="dropdown-item" href="../articles/v05-atmotube.html">05: Getting Started with the Atmotube Cloud API</a></li>
-    <li><a class="dropdown-item" href="../articles/v06-hexsticker.html">06: tidypollute: Making of the Original Hex Logo!</a></li>
+    <li><a class="dropdown-item" href="../articles/v06-hexsticker.html">06: The tidypollute Hex Sticker</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -65,7 +65,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>06: tidypollute: Making of the Original Hex Logo!</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>06: The tidypollute Hex Sticker</h1>
                         <h4 data-toc-skip class="author">Dr. Nelson
 Roque</h4>
 
@@ -77,13 +77,24 @@ Roque</h4>
 
 
 <div class="section level2">
-<h2 id="goals-of-this-notebook">Goals of this Notebook<a class="anchor" aria-label="anchor" href="#goals-of-this-notebook"></a>
+<h2 id="current-sticker">Current sticker<a class="anchor" aria-label="anchor" href="#current-sticker"></a>
 </h2>
-<p>Create the original Hex logo for the <code>tidypollute</code>
-package. The logo was revised via a custom illustration but the original
-logo was made using the <code>hexSticker</code> package.</p>
-<p>The original logo is based on air pollution data from the EPA for
-Tampa, Florida in 1991, where the package author was born.</p>
+<p>The current <code>tidypollute</code> sticker uses a navy background,
+a cream wordmark, and a mint chart line. The chart is a graphic mark,
+and the high-contrast design keeps the package name readable at small
+sizes.</p>
+<p><img src="../reference/figures/logo.png" class="r-plt" alt="The current tidypollute sticker with a cream wordmark and mint chart line on a navy hexagon." width="240px"></p>
+<p><a href="https://nelsonroque.github.io/tidypollute/reference/figures/logo.png">Download
+the PNG</a> · <a href="https://nelsonroque.github.io/tidypollute/reference/figures/hexsticker.svg">Download
+the editable SVG</a></p>
+</div>
+<div class="section level2">
+<h2 id="recreate-the-original-sticker">Recreate the original sticker<a class="anchor" aria-label="anchor" href="#recreate-the-original-sticker"></a>
+</h2>
+<p>The original sticker plotted daily carbon monoxide measurements from
+EPA monitors in Tampa, Florida, where the package author was born. The
+following example recreates that sticker with <code>hexSticker</code>
+using data from 1991.</p>
 <p>The example uses a bundled subset of those readings and the default
 sans-serif font. Run the download below to recreate the subset from EPA
 AirData.</p>
@@ -133,7 +144,7 @@ AirData.</p>
 <p><img src="v06-hexsticker_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="Daily carbon monoxide readings in Tampa in 1991, with a blue smoothed trend line." width="2100"></p>
 </div>
 <p>Set <code>filename</code> to a path of your choice to save the
-sticker.</p>
+historical design.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">logo_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".png"</span><span class="op">)</span></span>
 <span><span class="va">sticker_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/hexSticker/man/sticker.html" class="external-link">sticker</a></span><span class="op">(</span></span>
@@ -152,19 +163,7 @@ sticker.</p>
 <span>  filename <span class="op">=</span> <span class="va">logo_file</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">sticker_plot</span><span class="op">)</span></span></code></pre></div>
-<p><img src="v06-hexsticker_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="A blue and white tidypollute hex sticker containing the Tampa carbon monoxide plot." width="2187.5"></p>
-</div>
-<div class="section level2">
-<h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
-</h2>
-<p>I always wanted to know to programmatically make hex logos for my R
-packages. This notebook shows how to make a hex logo for the
-<code>tidypollute</code> package. The logo is based on air pollution
-data from the EPA for Tampa, Florida in 1991, where the package author
-was born.</p>
-<p>The logo is a visualization of the daily average CO levels in Tampa
-for 1991. The logo is a hex sticker that can be used for the
-<code>tidypollute</code> package.</p>
+<p><img src="v06-hexsticker_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="A recreation of the original blue and white tidypollute sticker containing the Tampa carbon monoxide plot." width="2187.5"></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

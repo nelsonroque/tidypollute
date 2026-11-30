@@ -1,18 +1,33 @@
 ---
-title: "06: tidypollute: Making of the Original Hex Logo!"
+title: "06: The tidypollute Hex Sticker"
 author: "Dr. Nelson Roque"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{06: tidypollute: Making of the Original Hex Logo!}
+  %\VignetteIndexEntry{06: The tidypollute Hex Sticker}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-## Goals of this Notebook
+## Current sticker
 
-Create the original Hex logo for the `tidypollute` package. The logo was revised via a custom illustration but the original logo was made using the `hexSticker` package.
+The current `tidypollute` sticker uses a navy background, a cream wordmark, and a mint chart line. The chart is a graphic mark, and the high-contrast design keeps the package name readable at small sizes.
 
-The original logo is based on air pollution data from the EPA for Tampa, Florida in 1991, where the package author was born.
+```{r current-sticker, echo=FALSE, out.width="240px", fig.alt="The current tidypollute sticker with a cream wordmark and mint chart line on a navy hexagon."}
+pkgdown_build <- identical(Sys.getenv("IN_PKGDOWN"), "true")
+current_logo <- if (pkgdown_build) {
+  # This path is relative to the rendered pkgdown article.
+  "../reference/figures/logo.png"
+} else {
+  system.file("figures", "logo.png", package = "tidypollute")
+}
+knitr::include_graphics(current_logo, error = !pkgdown_build)
+```
+
+[Download the PNG](https://nelsonroque.github.io/tidypollute/reference/figures/logo.png) · [Download the editable SVG](https://nelsonroque.github.io/tidypollute/reference/figures/hexsticker.svg)
+
+## Recreate the original sticker
+
+The original sticker plotted daily carbon monoxide measurements from EPA monitors in Tampa, Florida, where the package author was born. The following example recreates that sticker with `hexSticker` using data from 1991.
 
 The example uses a bundled subset of those readings and the default sans-serif font. Run the download below to recreate the subset from EPA AirData.
 
@@ -66,9 +81,9 @@ p
 ```
 :::
 
-Set `filename` to a path of your choice to save the sticker.
+Set `filename` to a path of your choice to save the historical design.
 
-```{r, message=FALSE, warning=FALSE, fig.alt="A blue and white tidypollute hex sticker containing the Tampa carbon monoxide plot."}
+```{r, message=FALSE, warning=FALSE, fig.alt="A recreation of the original blue and white tidypollute sticker containing the Tampa carbon monoxide plot."}
 logo_file <- tempfile(fileext = ".png")
 sticker_plot <- sticker(
   subplot = p,
@@ -88,9 +103,3 @@ sticker_plot <- sticker(
 print(sticker_plot)
 
 ```
-
-## Summary
-
-I always wanted to know to programmatically make hex logos for my R packages. This notebook shows how to make a hex logo for the `tidypollute` package. The logo is based on air pollution data from the EPA for Tampa, Florida in 1991, where the package author was born.
-
-The logo is a visualization of the daily average CO levels in Tampa for 1991. The logo is a hex sticker that can be used for the `tidypollute` package.
