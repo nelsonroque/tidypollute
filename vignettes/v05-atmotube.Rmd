@@ -18,7 +18,7 @@ To access the Atmotube API, you need:
 - An **API key** ([provided by Atmotube](https://atmotube.com/atmotube-support/atmotube-cloud-api#:~:text=Request-,API,-Key))
 - The **MAC address** of your Atmotube device
 
-Make sure you store your API key securely.
+Store your API key in the `ATMOTUBE_API_KEY` environment variable. The code examples require your credentials and device MAC address.
 
 ------------------------------------------------------------------------
 
@@ -54,12 +54,14 @@ Also in this table:
 | `format`    | Response format | `"json"` | `"json"`, `"csv"` |
 | `offset`    | Pagination offset | `0` | `≥0` |
 | `limit`     | Number of records | `1440` | `1-1440` |
-| `separator` | CSV separator | `"semicolon"` | Any delimiter |
+| `separator` | CSV separator | `","` | Comma or semicolon |
 
 ### Example: Fetch Data for a Short Period (Within 7 Days)
 
-```r
-api_key <- "your_api_key_here"
+```{r, eval=FALSE}
+library(tidypollute)
+
+api_key <- Sys.getenv("ATMOTUBE_API_KEY")
 mac <- "aa:bb:cc:dd:ee:ff"
 start_date <- "2024-06-01"
 end_date <- "2024-06-03"
@@ -70,9 +72,9 @@ print(data)
 
 ### Example: Fetch Data for a Longer Period (More than 7 Days)
 
-The function automatically breaks the request into **7-day chunks** with a **1-day overlap**.
+The function splits the request into chunks of up to seven days, with a one-day overlap. For JSON, it returns one response per chunk in a list.
 
-```r
+```{r, eval=FALSE}
 start_date <- "2024-06-01"
 end_date <- "2024-07-01"
 
@@ -83,17 +85,15 @@ print(data)
 ### Handling CSV Output
 If you prefer CSV format, set `format="csv"`:
 
-```r
+```{r, eval=FALSE}
 data_csv <- get_atmotube_data(api_key, mac, start_date, end_date, format="csv")
 writeLines(data_csv, "atmotube_data.csv")
 ```
 
 ### Example: Fetching Data for Multiple Devices, Across Large Intervals
 
-```r
+```{r, eval=FALSE}
 library(dplyr)
-library(tidyr)
-library(purrr)
 
 # Example table with multiple Atmotube devices & date ranges
 mac_table <- tibble::tibble(
@@ -102,18 +102,15 @@ mac_table <- tibble::tibble(
   end_date = c("2024-07-01", "2024-07-05")
 )
 
-# Your Atmotube API Key
-api_key <- "your_api_key_here"
-
-# Fetch data and unnest results into a long format
+# Keep each device's response in a list column
 results_df <- mac_table %>%
   rowwise() %>%
   mutate(data = list(get_atmotube_data(api_key, mac, start_date, end_date))) %>%
-  ungroup() %>%
-  unnest_wider(data)  # Expands list columns into separate columns
+  ungroup()
 
 # View tidy output
 print(results_df)
+results_df$data[[1]]
 ```
 
 ## Error Handling

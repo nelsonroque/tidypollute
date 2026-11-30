@@ -14,26 +14,24 @@ This notebook demonstrates how to **download and stack** EPA AirData files for *
 
 ------------------------------------------------------------------------
 
-The simplest request retrieves EPA AirData for a specific **analyte** (pollutant) over a given time range (e.g., download daily ozone (44201) data for 1991-1992).
+The simplest request retrieves EPA AirData for one analyte and date range. The plots below use a bundled 1992 sample with one monitoring site per reporting state or territory. Run the following request to use the full EPA files.
 
-```{r, message=F, warning=F}
+```{r, eval=FALSE}
 library(tidypollute)
 ozone <- get_epa_airdata(analyte = "44201", start_year = 1991, end_year = 1992, freq = "daily")
 ```
 
+```{r, include=FALSE}
+library(tidypollute)
+ozone <- readRDS(system.file("extdata", "ozone-1992.rds", package = "tidypollute"))
+```
+
 ```{r, message=F, warning=F}
-# Load necessary libraries
-library(tidyverse)
+library(dplyr)
 library(ggplot2)
 library(patchwork)
 library(viridis)
-library(hrbrthemes)
-library(extrafont)
-library(lubridate)  # For handling dates
-
-# Ensure Helvetica or Arial is available
-loadfonts(device = "win")
-theme_set(theme_minimal(base_family = "Helvetica"))  # Use Arial if Helvetica isn't available
+library(lubridate)
 
 # ---- Data Preparation ----
 
@@ -44,58 +42,64 @@ ozone_f <- ozone %>%
          week_of_year = isoweek(date_local),
          year = year(date_local)) %>%
   filter(year == 1992) %>%
-  full_join(us_states) %>%
+  left_join(us_states, by = "state_name") %>%
   mutate(max_hour = as.numeric(x1st_max_hour))
 
 # Aggregate mean ozone levels per day
 ozone_summary <- ozone_f %>%
   group_by(date_local, state_region) %>%
-  summarise(mean_ozone = mean(arithmetic_mean, na.rm = TRUE))
+  summarise(mean_ozone = mean(arithmetic_mean, na.rm = TRUE), .groups = "drop")
 
 ```
 
 ```{r, message=F, warning=F}
 # Define key holidays
 holidays <- tibble(
-  date_local = as.Date(c("1991-07-04", "1991-12-01", "1992-07-04", "1992-12-01")),
-  holiday = c("July 4", "Dec 1", "July 4", "Dec 1")
+  date_local = as.Date(c("1992-07-04", "1992-12-01")),
+  holiday = c("July 4", "Dec 1")
 )
+quarter_starts <- seq(as.Date("1992-01-01"), as.Date("1992-10-01"), by = "3 months")
 ```
 
-```{r, message=F, warning=F}
+```{r, message=FALSE, warning=FALSE}
 # ---- Panel 1: Heatmap ----
 
 heatmap_plot <- ggplot(ozone_f, aes(x = date_local, y = max_hour, fill = x1st_max_value)) +
   geom_tile() +
   scale_fill_viridis(option = "magma", name = "Ozone Level", direction = -1) +
+  scale_x_date(breaks = quarter_starts, date_labels = "%b") +
   labs(
     title = "Hour of Worst (Max) Ozone Concentrations",
-    x = "Date",
+    x = "Month in 1992",
     y = "Hour of Day"
   ) +
-  theme_minimal(base_family = "Helvetica") +
+  theme_minimal() +
   theme(
     plot.title = element_text(size = 18, face = "bold", margin = margin(b = 10)),
     axis.title = element_text(size = 14, face = "bold"),
     axis.text = element_text(size = 12),
     legend.position = "right"
   )
-heatmap_plot
 ```
 
-```{r, message=F, warning=F}
-# ---- Panel 2: Time Series with WHO Thresholds ----
+::: {.plot-scroll role="region" aria-label="Daily ozone peak heatmap" tabindex="0"}
+```{r, echo=FALSE, warning=FALSE, fig.width=8, fig.height=4, fig.alt="Heatmap of the hour and concentration of each daily ozone peak in the 1992 sample."}
+heatmap_plot
+```
+:::
+
+```{r, message=FALSE, warning=FALSE}
+# ---- Panel 2: Time Series ----
 time_series_plot <- ggplot(ozone_summary, aes(x = date_local, y = mean_ozone)) +
-  #geom_line(color = "#0072B2", size = 1.2, alpha = 0.8) +
   geom_jitter(color = "#D55E00", size = 2, alpha = 0.4) +
-  # geom_hline(data = who_thresholds, aes(yintercept = threshold, linetype = label), color = "gray50") +
-  geom_vline(data = holidays, aes(xintercept = as.numeric(date_local)), linetype = "dashed", color = "red", size = 0.8) +
+  geom_vline(data = holidays, aes(xintercept = as.numeric(date_local)), linetype = "dashed", color = "red", linewidth = 0.8) +
+  scale_x_date(breaks = quarter_starts, date_labels = "%b") +
   labs(
     title = "Daily Average Ozone Levels",
-    x = "Date",
+    x = "Month in 1992",
     y = "Ozone (ppm)"
   ) +
-  theme_minimal(base_family = "Helvetica") +
+  theme_minimal() +
   theme(
     plot.title = element_text(size = 18, face = "bold", margin = margin(b = 10)),
     axis.title = element_text(size = 14, face = "bold"),
@@ -103,36 +107,50 @@ time_series_plot <- ggplot(ozone_summary, aes(x = date_local, y = mean_ozone)) +
     plot.caption = element_text(size = 10, face = "italic", hjust = 1),
     legend.position = "bottom"
   ) +
-  facet_grid(.~ state_region)
+  facet_wrap(~ state_region, ncol = 2)
+```
 
+::: {.plot-scroll role="region" aria-label="Daily ozone by region" tabindex="0"}
+```{r, echo=FALSE, warning=FALSE, fig.width=8, fig.height=6, fig.alt="Daily mean ozone by region, with July 4 and December 1 marked."}
 time_series_plot
+```
+:::
 
+```{r, message=FALSE, warning=FALSE}
 # ---- Panel 3: Variability by Week & Day of the Week ----
 
 variability_plot <- ggplot(ozone_f, aes(x = week_of_year, y = arithmetic_mean, group = week_of_year)) +
   geom_boxplot(fill = "#0072B2", alpha = 0.5) +
-  facet_wrap(~ day_of_week, scales = "free_y") +
+  facet_wrap(~ day_of_week, scales = "free_y", ncol = 3) +
+  scale_x_continuous(breaks = c(1, 13, 26, 39, 52)) +
   labs(
     title = "Ozone Variability by Week & Day",
     x = "Week of Year",
     y = "Ozone (ppm)"
   ) +
-  theme_minimal(base_family = "Helvetica") +
+  theme_minimal() +
   theme(
     plot.title = element_text(size = 18, face = "bold", margin = margin(b = 10)),
     axis.title = element_text(size = 14, face = "bold"),
     axis.text = element_text(size = 12),
     strip.text = element_text(size = 12, face = "bold")
   )
+```
 
+::: {.plot-scroll role="region" aria-label="Weekly ozone variability by day" tabindex="0"}
+```{r, echo=FALSE, warning=FALSE, fig.width=8, fig.height=5, fig.alt="Box plots of ozone by week, grouped by day of the week."}
 variability_plot
+```
+:::
 
+```{r, message=FALSE, warning=FALSE}
 # ---- Combine Plots Using Patchwork ----
 
 final_plot <- (heatmap_plot / time_series_plot / variability_plot) +
+  plot_layout(heights = c(4, 6, 5)) +
   plot_annotation(
     title = "Ozone Levels Over Time",
-    subtitle = "Hourly Concentrations, Daily Trends with WHO Guidelines, and Weekly Variability",
+    subtitle = "Daily Peaks, Regional Trends, and Weekly Variability",
     caption = "Data Source: EPA AirData (https://aqs.epa.gov/aqsweb/airdata/download_files.html)",
     theme = theme(
       plot.title = element_text(size = 22, face = "bold", margin = margin(b = 12)),
@@ -140,8 +158,13 @@ final_plot <- (heatmap_plot / time_series_plot / variability_plot) +
       plot.caption = element_text(size = 12, face = "italic", hjust = 1)
     )
   )
-
 ```
+
+::: {.plot-scroll role="region" aria-label="Combined ozone charts" tabindex="0"}
+```{r, echo=FALSE, warning=FALSE, fig.width=8, fig.height=16, fig.alt="Three panels showing daily ozone peaks, regional trends, and weekly variability."}
+final_plot
+```
+:::
 
 ------------------------------------------------------------------------
 

@@ -1,3 +1,11 @@
+# tidypollute 0.1.9
+
+- Fix Atmotube requests that span more than seven days and restore the default snapshot for archived EPA downloads.
+- Verify EPA downloads before caching the ZIP files.
+- Build all six vignettes from bundled samples and provide live examples for retrieving the original data.
+- Keep chart axes readable on phones with scrollable plots and more room for facet labels.
+- Publish checked source packages with built vignettes on GitHub for matching version tags.
+
 # tidypollute 0.1.8
 
 # tidypollute 0.1.7

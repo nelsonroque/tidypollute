@@ -2,7 +2,7 @@
 % Please edit documentation in R/download_stack_epa_airdata.R
 \name{download_stack_epa_airdata}
 \alias{download_stack_epa_airdata}
-\title{Download, Extract, and Optionally Read or Combine CSV Files from EPA AirNow ZIP URLs}
+\title{Download, Extract, and Optionally Read or Combine CSV Files from EPA AirData ZIP URLs}
 \usage{
 download_stack_epa_airdata(
   urls,
@@ -15,7 +15,8 @@ download_stack_epa_airdata(
 )
 }
 \arguments{
-\item{urls}{A character vector of URLs or a data frame containing a column named \code{urls}.}
+\item{urls}{A character vector of URLs or a data frame containing a column
+named \code{url} or \code{urls}.}
 
 \item{output_dir}{A directory path where downloaded and extracted files will be stored. Defaults to a temporary directory.}
 
@@ -40,15 +41,15 @@ extracts CSV files, and optionally reads and combines them into a single tibble.
 }
 \examples{
 \dontrun{
-df <- tidypollute::scrape_epa_airdata_zip_links()
+df <- tidypollute::get_epa_airdata_zip_links()
 
 # Filter dataset and pass a column of URLs
-filtered_df <- df \%>\% filter(year == 1991, analyte == "WIND")
+filtered_df <- dplyr::filter(df, year == "1991", analyte == "WIND", unit_of_analysis == "daily")
 
 # Use function with a data frame
 download_stack_epa_airdata(filtered_df, download = TRUE, stack = TRUE, output_dir = "data/")
 
 # Use function with a character vector
-download_stack_epa_airdata(filtered_df$urls, download = TRUE, stack = TRUE, output_dir = "data/")
+download_stack_epa_airdata(filtered_df$url, download = TRUE, stack = TRUE, output_dir = "data/")
 }
 }

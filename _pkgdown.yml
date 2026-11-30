@@ -1,7 +1,29 @@
+url: https://nelsonroque.github.io/tidypollute/
 light-switch: true
+llm-docs: false
 
 template:
   bootstrap: 5
+
+redirects:
+- [articles/01-getting-to-know-tidypollute.html, articles/v01-getting-to-know-tidypollute.html]
+- [articles/02-easy-request.html, articles/v02-easy-request.html]
+- [articles/03-link-health-outcomes.html, articles/v03-link-health-outcomes.html]
+- [articles/04-tidycensus.html, articles/v04-tidycensus.html]
+- [articles/05-atmotube.html, articles/v05-atmotube.html]
+- [articles/06-hexsticker.html, articles/v06-hexsticker.html]
+- [articles/01_getting-to-know-tidypollute.html, articles/v01-getting-to-know-tidypollute.html]
+- [articles/02_easy-request.html, articles/v02-easy-request.html]
+- [articles/03_link-health-outcomes.html, articles/v03-link-health-outcomes.html]
+- [articles/04_tidycensus.html, articles/v04-tidycensus.html]
+- [articles/05_atmotube.html, articles/v05-atmotube.html]
+- [articles/06_hexsticker.html, articles/v06-hexsticker.html]
+- [articles/getting-to-know-tidypollute.html, articles/v01-getting-to-know-tidypollute.html]
+- [articles/easy-request.html, articles/v02-easy-request.html]
+- [articles/link-health-outcomes.html, articles/v03-link-health-outcomes.html]
+- [articles/tidycensus.html, articles/v04-tidycensus.html]
+- [articles/atmotube.html, articles/v05-atmotube.html]
+- [articles/hexsticker.html, articles/v06-hexsticker.html]
 
 reference:
 - title: Package Functions and Datasets

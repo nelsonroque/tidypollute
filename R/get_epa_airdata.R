@@ -26,7 +26,7 @@
 #' @examples
 #' \dontrun{
 #' # Download PM2.5 data
-#' pm25_data <- get_epa_data(
+#' pm25_data <- get_epa_airdata(
 #'   analyte = "88101",
 #'   start_year = 2020,
 #'   end_year = 2023,
@@ -37,7 +37,6 @@
 #'
 #' @importFrom dplyr filter
 #' @importFrom progress progress_bar
-#' @importFrom tidypollute download_stack_epa_airdata
 #'
 #' @export
 get_epa_airdata <- function(analyte, start_year, end_year, freq, output_dir = "data/", prompt_download=F, archive=FALSE, archive_id=NULL) {
@@ -103,6 +102,11 @@ get_epa_airdata <- function(analyte, start_year, end_year, freq, output_dir = "d
                                             output_dir = output_dir)
 
   pb$tick(nrow(data_links))
+
+  if (ncol(epa_data) == 0L) {
+    message("No EPA data could be downloaded.")
+    return(NULL)
+  }
 
   message("\nDownload complete!")
   return(epa_data)

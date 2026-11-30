@@ -1,29 +1,34 @@
 # Project-specific files
-^.*\.Rproj$        # RStudio project file
-^\.Rproj\.user$    # RStudio user-specific settings
+^.*\.Rproj$
+^\.Rproj\.user$
 
 # Bibliography and manuscript files
-^.*\.bib$          # Bibliography files
-^paper\.md$        # Manuscript in Markdown
-^paper\.pdf$       # Manuscript in PDF
+^.*\.bib$
+^paper\.md$
+^paper\.pdf$
 
 # Package documentation and build configuration
-^_pkgdown\.yml$    # pkgdown configuration file
-^build\.R$         # Script for building the package
+^_pkgdown\.yml$
+^build\.R$
 
 # Ignoring directories
-^examples$         # Example scripts or data
-^pkgdown$          # Generated pkgdown site
-^docs$             # Documentation folder
+^examples$
+^pkgdown$
+^docs$
 
-# Ignoring specific file types within docs
-^docs/.*\.Rmd$     # R Markdown files inside docs
-^docs/.*\.html$    # HTML files inside docs
+# Local AirData downloads
+^data/aqs_sites\.csv$
+^data/daily_
+^vignettes/data$
 
 # CRAN-related files
-^cran-comments\.md$  # CRAN submission comments
-^CRAN-SUBMISSION$    # CRAN submission metadata
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+
+# DESCRIPTION references the standard GPL-3 text
+^LICENSE$
 
 # Internal files and GitHub-related folders
-^\.github$         # GitHub workflows, issue templates, etc.
-^\.internal$       # Internal files, possibly for dev use
+^\.github$
+^\.internal$
+^TODO\.md$

@@ -12,30 +12,36 @@
 #' @return A tibble with structured metadata of available ZIP files.
 #' @import rvest dplyr stringr tibble glue rlang
 #' @export
-get_epa_airdata_zip_links <- function(archive = FALSE, archive_id = "20250126115248") {
+get_epa_airdata_zip_links <- function(archive = FALSE, archive_id = NULL) {
 
   # Define URLs
-  base_url <- "https://aqs.epa.gov/aqsweb/airdata/"
-  if (archive) {
-    url <- glue("https://web.archive.org/web/{archive_id}/{base_url}download_files.html")
-    base_url <- glue("https://web.archive.org/web/{archive_id}/{base_url}")
+  epa_host <- "https://aqs.epa.gov"
+  archive_host <- "https://web.archive.org"
+  base_url <- paste0(epa_host, "/aqsweb/airdata/")
+  archive_prefix <- if (archive) {
+    paste0(archive_host, "/web/", archive_id %||% "20250126115248", "/")
   } else {
-    url <- glue("{base_url}download_files.html")
+    ""
   }
+  url <- paste0(archive_prefix, base_url, "download_files.html")
 
   # Fetch and parse the webpage
-  html <- rvest::read_html(url)
+  html <- read_html(url)
 
   # Extract ZIP file links and ensure full URLs
-  zip_links <- html %>%
+  links <- html %>%
     rvest::html_nodes("a") %>%
-    rvest::html_attr("href") %>%
-    tibble::as_tibble(.name_repair = "minimal") %>%
-    dplyr::rename(link = .data$value) %>%
-    #dplyr::rename("link" := value) %>%  # Use `:=` for renaming
-    dplyr::filter(grepl("\\.zip$", link)) %>%
-    dplyr::mutate(link = ifelse(grepl("^https?://", link), link, paste0(base_url, link))) %>%
-    dplyr::pull(link)
+    rvest::html_attr("href")
+  zip_links <- tibble(link = links) %>%
+    dplyr::filter(grepl("\\.zip$", .data$link)) %>%
+    dplyr::mutate(link = case_when(
+      grepl("^https?://", .data$link) ~ .data$link,
+      startsWith(.data$link, "//") ~ paste0("https:", .data$link),
+      archive & startsWith(.data$link, "/web/") ~ paste0(archive_host, .data$link),
+      startsWith(.data$link, "/") ~ paste0(archive_prefix, epa_host, .data$link),
+      TRUE ~ paste0(archive_prefix, base_url, .data$link)
+    )) %>%
+    dplyr::pull("link")
 
   # Parse ZIP metadata
   zip_links_tbl <- tibble(url = zip_links) %>%
@@ -83,7 +89,7 @@ get_epa_airdata_zip_links <- function(archive = FALSE, archive_id = "20250126115
       ),
       year = if_else(is.na(.data$year), "all", .data$year)
     ) %>%
-    select(.data$year, .data$unit_of_analysis, .data$analyte, .data$url, .data$analyte_description)
+    select("year", "unit_of_analysis", "analyte", "url", "analyte_description")
 
   return(zip_links_tbl)
 }

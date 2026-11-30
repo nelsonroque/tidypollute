@@ -1,126 +1,27 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>/404.html</loc>
-  </url>
-  <url>
-    <loc>/LICENSE-text.html</loc>
-  </url>
-  <url>
-    <loc>/articles/01-getting-to-know-tidypollute.html</loc>
-  </url>
-  <url>
-    <loc>/articles/01_getting-to-know-tidypollute.html</loc>
-  </url>
-  <url>
-    <loc>/articles/02-easy-request.html</loc>
-  </url>
-  <url>
-    <loc>/articles/02_easy-request.html</loc>
-  </url>
-  <url>
-    <loc>/articles/03-link-health-outcomes.html</loc>
-  </url>
-  <url>
-    <loc>/articles/03_link-health-outcomes.html</loc>
-  </url>
-  <url>
-    <loc>/articles/04-tidycensus.html</loc>
-  </url>
-  <url>
-    <loc>/articles/04_tidycensus.html</loc>
-  </url>
-  <url>
-    <loc>/articles/05-atmotube.html</loc>
-  </url>
-  <url>
-    <loc>/articles/05_atmotube.html</loc>
-  </url>
-  <url>
-    <loc>/articles/06-hexsticker.html</loc>
-  </url>
-  <url>
-    <loc>/articles/06_hexsticker.html</loc>
-  </url>
-  <url>
-    <loc>/articles/atmotube.html</loc>
-  </url>
-  <url>
-    <loc>/articles/easy-request.html</loc>
-  </url>
-  <url>
-    <loc>/articles/getting-to-know-tidypollute.html</loc>
-  </url>
-  <url>
-    <loc>/articles/hexsticker.html</loc>
-  </url>
-  <url>
-    <loc>/articles/index.html</loc>
-  </url>
-  <url>
-    <loc>/articles/link-health-outcomes.html</loc>
-  </url>
-  <url>
-    <loc>/articles/tidycensus.html</loc>
-  </url>
-  <url>
-    <loc>/authors.html</loc>
-  </url>
-  <url>
-    <loc>/index.html</loc>
-  </url>
-  <url>
-    <loc>/news/index.html</loc>
-  </url>
-  <url>
-    <loc>/paper.html</loc>
-  </url>
-  <url>
-    <loc>/reference/download_stack_epa_airdata.html</loc>
-  </url>
-  <url>
-    <loc>/reference/epa_airdata_links.html</loc>
-  </url>
-  <url>
-    <loc>/reference/epa_airdata_links_archive.html</loc>
-  </url>
-  <url>
-    <loc>/reference/epa_airdata_monitoring_sites.html</loc>
-  </url>
-  <url>
-    <loc>/reference/epa_analyte_codes.html</loc>
-  </url>
-  <url>
-    <loc>/reference/epa_superfund_npl_sites.html</loc>
-  </url>
-  <url>
-    <loc>/reference/get_atmotube_data.html</loc>
-  </url>
-  <url>
-    <loc>/reference/get_epa_airdata.html</loc>
-  </url>
-  <url>
-    <loc>/reference/get_epa_airdata_analyte_codes.html</loc>
-  </url>
-  <url>
-    <loc>/reference/get_epa_airdata_analyte_label.html</loc>
-  </url>
-  <url>
-    <loc>/reference/get_epa_airdata_analyte_tibble.html</loc>
-  </url>
-  <url>
-    <loc>/reference/get_epa_airdata_zip_links.html</loc>
-  </url>
-  <url>
-    <loc>/reference/index.html</loc>
-  </url>
-  <url>
-    <loc>/reference/scrape_epa_airdata_zip_links.html</loc>
-  </url>
-  <url>
-    <loc>/reference/summarise_exposure.html</loc>
-  </url>
-  <url>
-    <loc>/reference/us_states.html</loc>
-  </url>
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>https://nelsonroque.github.io/tidypollute/404.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/LICENSE-text.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/index.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/v01-getting-to-know-tidypollute.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/v02-easy-request.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/v03-link-health-outcomes.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/v04-tidycensus.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/v05-atmotube.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/articles/v06-hexsticker.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/authors.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/index.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/news/index.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/paper.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/download_stack_epa_airdata.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/epa_airdata_links.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/epa_airdata_links_archive.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/epa_airdata_monitoring_sites.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/epa_analyte_codes.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/epa_superfund_npl_sites.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/get_atmotube_data.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/get_epa_airdata.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/get_epa_airdata_zip_links.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/index.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/summarise_exposure.html</loc></url>
+<url><loc>https://nelsonroque.github.io/tidypollute/reference/us_states.html</loc></url>
 </urlset>

@@ -26,17 +26,36 @@ tidypollute::epa_analyte_codes
 ```
 
 ## Get Zip Links for all Files
+
+The package includes a snapshot of the EPA file catalog.
+
 ```{r}
+head(epa_airdata_links)
+```
+
+Run this request to retrieve the current catalog.
+
+```{r, eval=FALSE}
 epa_zip_links <- get_epa_airdata_zip_links()
 head(epa_zip_links)
 ```
 
 ## Get Data: Lead, from 1999-2000
-```{r, message=F, warning=F, echo=T}
-lead <- get_epa_airdata(analyte = "LEAD", 
-                        start_year = 1999, 
-                        end_year = 2000, 
-                        freq = "daily")
+
+The output shows a bundled sample of the lead data. Run the request to retrieve the full daily files.
+
+```{r, eval=FALSE}
+lead <- get_epa_airdata(
+  analyte = "LEAD", start_year = 1999, end_year = 2000, freq = "daily"
+)
+```
+
+```{r, include=FALSE}
+lead <- readRDS(system.file("extdata", "lead-1999-2000.rds", package = "tidypollute"))
+```
+
+```{r}
+head(lead)
 ```
 
 ------------------------------------------------------------------------

@@ -50,7 +50,7 @@ it doesn't exist.
 \examples{
 \dontrun{
 # Download PM2.5 data
-pm25_data <- get_epa_data(
+pm25_data <- get_epa_airdata(
   analyte = "88101",
   start_year = 2020,
   end_year = 2023,

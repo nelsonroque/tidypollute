@@ -16,7 +16,9 @@ This notebook orients you to `tidypollute` functions in a functional example (pu
 
 This request receives data from EPA AirData flat files, for **analyte** (pollutant) == `LEAD` over a given time range (1999-2000), and links it to fake participant data.
 
-```{r, message=F, warning=F}
+The tables below use a bundled subset of the same EPA files for the counties represented in the example. Run the request to retrieve the full data.
+
+```{r, eval=FALSE}
 library(tidypollute)
 lead <- get_epa_airdata(
   analyte = "LEAD",
@@ -24,6 +26,11 @@ lead <- get_epa_airdata(
   end_year = 2000,
   freq = "daily"
 )
+```
+
+```{r, include=FALSE}
+library(tidypollute)
+lead <- readRDS(system.file("extdata", "lead-1999-2000.rds", package = "tidypollute"))
 ```
 
 ## Load participant data

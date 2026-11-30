@@ -72,6 +72,13 @@ install.packages("tidypollute")
 library(tidypollute)
 ```
 
+### GitHub releases
+
+Pushing a tag such as `v0.1.9` runs the release workflow. The tag must match the
+version in `DESCRIPTION`. The workflow builds the R source package with all six
+vignettes, checks it, and publishes the `tidypollute_*.tar.gz` file as a GitHub
+Release asset. The vignette builds use bundled samples.
+
 ---
 
 ## **💡 Contributions Welcome!**

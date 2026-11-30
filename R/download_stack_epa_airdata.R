@@ -1,9 +1,10 @@
-#' Download, Extract, and Optionally Read or Combine CSV Files from EPA AirNow ZIP URLs
+#' Download, Extract, and Optionally Read or Combine CSV Files from EPA AirData ZIP URLs
 #'
 #' This function downloads ZIP files from provided URLs (either as a character vector or a data frame column),
 #' extracts CSV files, and optionally reads and combines them into a single tibble.
 #'
-#' @param urls A character vector of URLs or a data frame containing a column named `urls`.
+#' @param urls A character vector of URLs or a data frame containing a column
+#'   named `url` or `urls`.
 #' @param output_dir A directory path where downloaded and extracted files will be stored. Defaults to a temporary directory.
 #' @param download Logical. Whether to download the ZIP files. Defaults to TRUE.
 #' @param unzip Logical. Whether to extract the ZIP files. Requires `download = TRUE` or existing ZIPs. Defaults to TRUE.
@@ -26,16 +27,16 @@
 #'
 #' @examples
 #' \dontrun{
-#' df <- tidypollute::scrape_epa_airdata_zip_links()
+#' df <- tidypollute::get_epa_airdata_zip_links()
 #'
 #' # Filter dataset and pass a column of URLs
-#' filtered_df <- df %>% filter(year == 1991, analyte == "WIND")
+#' filtered_df <- dplyr::filter(df, year == "1991", analyte == "WIND", unit_of_analysis == "daily")
 #'
 #' # Use function with a data frame
 #' download_stack_epa_airdata(filtered_df, download = TRUE, stack = TRUE, output_dir = "data/")
 #'
 #' # Use function with a character vector
-#' download_stack_epa_airdata(filtered_df$urls, download = TRUE, stack = TRUE, output_dir = "data/")
+#' download_stack_epa_airdata(filtered_df$url, download = TRUE, stack = TRUE, output_dir = "data/")
 #' }
 download_stack_epa_airdata <- function(urls,
                                       output_dir = tempdir(),
@@ -84,7 +85,17 @@ download_stack_epa_airdata <- function(urls,
       if (download) {
         if (!file.exists(zip_file)) {
           message(glue::glue("Downloading {url}..."))
-          httr::GET(url, httr::write_disk(zip_file, overwrite = TRUE))
+          pending_zip <- tempfile(tmpdir = output_dir, fileext = ".zip")
+          on.exit(unlink(pending_zip), add = TRUE)
+          response <- httr::GET(url, httr::write_disk(pending_zip))
+          httr::stop_for_status(response)
+          files <- utils::unzip(pending_zip, list = TRUE)
+          if (!any(grepl("\\.csv$", files$Name))) {
+            stop("The ZIP file contains no CSV files.")
+          }
+          if (!file.rename(pending_zip, zip_file)) {
+            stop("Could not save the downloaded ZIP file.")
+          }
         } else {
           message(glue::glue("Using cached ZIP for {url}"))
         }
@@ -134,7 +145,7 @@ download_stack_epa_airdata <- function(urls,
   if (stack) {
     stacked_df = purrr::map_dfr(all_data, identity)
 
-    if(clean_names) {
+    if (clean_names && ncol(stacked_df) > 0L) {
       stacked_df <- janitor::clean_names(stacked_df)
     }
     return(stacked_df)  # Stack all CSVs into a single tibble

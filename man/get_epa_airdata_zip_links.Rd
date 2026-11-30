@@ -4,7 +4,7 @@
 \alias{get_epa_airdata_zip_links}
 \title{Scrape EPA AirData ZIP File Links and Metadata}
 \usage{
-get_epa_airdata_zip_links(archive = FALSE, archive_id = "20250126115248")
+get_epa_airdata_zip_links(archive = FALSE, archive_id = NULL)
 }
 \arguments{
 \item{archive}{Logical. If \code{TRUE}, the function retrieves data from the Wayback Machine

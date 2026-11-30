@@ -39,7 +39,9 @@ get_atmotube_data(
 \item{base_url}{A string representing the API base URL (default: \code{"https://api.atmotube.com/api/v1/data"}).}
 }
 \value{
-A list (if \code{format="json"}) or a concatenated CSV string (if \code{format="csv"}).
+For JSON, a single response or a list of responses for batched
+requests. For CSV, a character string containing the response or the
+concatenated responses.
 }
 \description{
 Fetches Atmotube air quality data from the Atmotube Cloud API.

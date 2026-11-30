@@ -89,7 +89,9 @@ fetch_atmotube_data <- function(api_key, mac, start_date, end_date, order, forma
 #' @param separator A string indicating the CSV separator when `format="csv"`. Default is ",".
 #' @param base_url A string representing the API base URL (default: `"https://api.atmotube.com/api/v1/data"`).
 #'
-#' @return A list (if `format="json"`) or a concatenated CSV string (if `format="csv"`).
+#' @return For JSON, a single response or a list of responses for batched
+#' requests. For CSV, a character string containing the response or the
+#' concatenated responses.
 #' @export
 #'
 #' @examples
@@ -111,8 +113,8 @@ get_atmotube_data <- function(api_key, mac, start_date, end_date, order = "asc",
   start_date <- as.Date(start_date)
   end_date <- as.Date(end_date)
 
-  # If the date range is within 7 days, make a single request
-  if (as.numeric(end_date - start_date) <= 7) {
+  # Count both endpoints when applying the 7-day limit.
+  if (as.numeric(end_date - start_date) < 7) {
     return(fetch_atmotube_data(api_key, mac, as.character(start_date), as.character(end_date),
                                order, format, offset, limit, separator, base_url))
   }
@@ -133,7 +135,11 @@ get_atmotube_data <- function(api_key, mac, start_date, end_date, order = "asc",
       results <- c(results, data)
     }
 
-    # Move to the next chunk, ensuring 1-day overlap
+    if (current_end == end_date) {
+      break
+    }
+
+    # Start the next chunk on the previous chunk's last day.
     current_start <- current_end
   }
 

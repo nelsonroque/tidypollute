@@ -1,0 +1,52 @@
+name: Release R package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Check tag against DESCRIPTION
+        shell: bash
+        run: |
+          version=$(Rscript --vanilla -e 'cat(read.dcf("DESCRIPTION", fields = "Version")[1, 1])')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Expected tag v$version for the version in DESCRIPTION." >&2
+            exit 1
+          fi
+          printf 'PACKAGE_ARCHIVE=tidypollute_%s.tar.gz\n' "$version" >> "$GITHUB_ENV"
+
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+
+      - name: Build source package with vignettes
+        run: R CMD build .
+
+      - name: Check source package
+        run: |
+          Rscript --vanilla -e 'rcmdcheck::rcmdcheck(commandArgs(TRUE)[1], args = "--no-manual", error_on = "warning")' "$PACKAGE_ARCHIVE"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$PACKAGE_ARCHIVE" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
